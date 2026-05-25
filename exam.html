@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fusion English Point - Online Exam</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background: #f4f7fb;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: auto;
+        background: #fff;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 10px;
+        color: #1e3a8a;
+      }
+
+      .subtitle {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #555;
+      }
+
+      .controls {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+
+      select,
+      button {
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+      }
+
+      button {
+        background: #2563eb;
+        color: white;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        background: #1d4ed8;
+      }
+
+      .question-box {
+        background: #f8fafc;
+        border-left: 5px solid #2563eb;
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 10px;
+      }
+
+      .question {
+        font-size: 18px;
+        margin-bottom: 10px;
+        font-weight: bold;
+      }
+
+      .options label {
+        display: block;
+        padding: 10px;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        margin-bottom: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .options label:hover {
+        background: #e0edff;
+      }
+
+      .result {
+        margin-top: 20px;
+        font-size: 20px;
+        font-weight: bold;
+        text-align: center;
+        color: green;
+      }
+
+      .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .badge {
+        background: #2563eb;
+        color: white;
+        padding: 10px 15px;
+        border-radius: 10px;
+        font-weight: bold;
+      }
+
+      @media (max-width: 600px) {
+        .controls {
+          flex-direction: column;
+        }
+
+        select,
+        button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Fusion English Point</h1>
+      <p class="subtitle">Online Exam System</p>
+
+      <div class="top-bar">
+        <div class="badge" id="subjectName">Subject: PHYSICS</div>
+        <div class="badge" id="topicName">Topic: VECTOR</div>
+      </div>
+
+      <div class="controls">
+        <select id="subjectSelect">
+          <option value="physics">Physics 1st Paper</option>
+        </select>
+
+        <select id="topicSelect">
+          <option value="vector">Chapter 1 : Vector</option>
+        </select>
+
+        <button onclick="startExam()">Start Exam</button>
+      </div>
+
+      <div id="questionContainer"></div>
+
+      <button
+        id="submitBtn"
+        onclick="submitExam()"
+        style="display: none; width: 100%; margin-top: 15px"
+      >
+        Submit Exam
+      </button>
+
+      <div class="result" id="result"></div>
+    </div>
+
+    <div style="text-align: center; margin-top: 30px">
+      <a
+        href="index.html"
+        style="
+          display: inline-block;
+          padding: 14px 35px;
+          background: linear-gradient(135deg, #2563eb, #38bdf8);
+          color: white;
+          text-decoration: none;
+          border-radius: 12px;
+          font-size: 18px;
+          font-weight: bold;
+          transition: 0.3s;
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        "
+      >
+        ← Back To Home
+      </a>
+    </div>
+
+    <script>
+      const questionBank = {
+        physics: {
+          vector: [
+            {
+              question: "ভেক্টর রাশির সঠিক উদাহরণ কোনটি?",
+              options: ["ভর", "সময়", "বল", "তাপমাত্রা"],
+              answer: "বল",
+            },
+
+            {
+              question:
+                "5 একক এবং 6 একক মানের দুটি ভেক্টর কোন বিন্দুতে 60° কোণে ক্রিয়াশীল। ভেক্টর দুটির ডট গুণফল (A.B) কত?",
+              options: ["35", "20", "25", "15"],
+              answer: "15",
+            },
+
+            {
+              question: "কোনো ভেক্টর ক্ষেত্রের কার্ল – এর নথিমাত্রা কত?",
+              options: ["শূন্য", "অসীম", "সসীম", "অনির্দিষ্ট"],
+              answer: "শূন্য",
+            },
+
+            {
+              question:
+                "A = 5i+2j-3k এবং B = 15i+aj-9k ভেক্টরদ্বয় পরস্পর সমান্তরাল হলে ‘a’ এর মান কত?",
+              options: ["4", "6", "5", "7"],
+              answer: "6",
+            },
+
+            {
+              question: "স্কেলারের গুনফল বিনিময় সূত্র-",
+              options: ["মেনে চলে না", "মেনে চলে", "A এবং B উভয়ই", "কোনটিই নয়"],
+              answer: "মেনে চলে",
+            },
+
+            {
+              question:
+                "দুটি ভেক্টরের গুণফল শূন্য হলে ভেক্টরের মধ্যবর্তী কোণ কোনটি?",
+              options: ["0°", "30°", "90°", "60°"],
+              answer: "0°",
+            },
+
+            {
+              question:
+                "যদি A = 2i+αj+k এবং B = -2i+j-2k পরস্পর লম্ব হয় তবে α এর মান হবে-",
+              options: ["-4", "-6", "6", "-2"],
+              answer: "6",
+            },
+
+            {
+              question:
+                "কোনো স্থানে বাতাস 30 km/hr বেগে পশ্চিম দিকের সাথে 45° কোণে দক্ষিণ দিকে বইছে। বাতাসের বেগের পূর্বমূখী উপাংশের মান কত km/hr?",
+              options: ["10.25", "17.35", "21.21", "25.32"],
+              answer: "21.21",
+            },
+
+            {
+              question:
+                "দুই সমমানেরে ভেক্টর, একটি বিন্দুতে ক্রিয়াশীল। এদের লব্ধির মান যে কোন একটি ভেক্টরের মানের সমান হলে মধ্যবর্তী কোণ কত?",
+              options: ["0°", "45°", "90°", "120°"],
+              answer: "120°",
+            },
+
+            {
+              question:
+                "দুটি সমমানের ভেক্টর একটি বিন্দুতে ক্রিয়াশীল। তারা পরস্পর 240° কোণে ক্রিয়া করে। উহাদের লব্দির দিক-",
+              options: ["180°", "90°", "120°", "240°"],
+              answer: "120°",
+            },
+
+            {
+              question:
+                "একটা কাঠের খন্ডকে আনুভূমিকের সাথে 60° কোণে 200N বল দ্বারা টানা হচ্ছে। বস্তুটির উপর আনুভূমিকের দিকে কার্যকারী বল কত?",
+              options: ["200N", "100N", "174N", "zero(0)"],
+              answer: "100N",
+            },
+
+            {
+              question:
+                "দুইটি বলের লব্ধির মান 50N । বল দুইটির মধ্যে ছোট বলটির মান 30N এবং লব্ধি বলের লম্ব বরাবর ক্রিয়া করে। বড় বলটির মান কত?",
+              options: ["40N", "45N", "50N", "60N"],
+              answer: "40N",
+            },
+
+            {
+              question:
+                "একটি লনরোলার টানা ও ঠেলার জন্য অনুভূমিকের সাথে 30° কোণে 20N বল প্রয়োগ করা হলো। টানার সময় ওজন ঠেলা অপেক্ষা কম হবে-",
+              options: ["20N", "10N", "15N", "12.5N"],
+              answer: "20N",
+            },
+
+            {
+              question:
+                "দুটি ভেক্টর রাশির প্রত্যেকটির মান 7 একক। এরা পরস্পর 120° কোণে থেকে একই সাথে কোন বিন্দুতে ক্রিয়াশীল। এদের লব্ধির মান হবে-",
+              options: ["8", "7", "9", "10"],
+              answer: "7",
+            },
+
+            {
+              question:
+                "দুটি ভেক্টরের লব্ধির সর্বোচ্চ মান 25 একক এবং সর্বনিম্ন মান 7 একক। ভেক্টর দুটির মান কত?",
+              options: ["25, 18", "14, 7", "16, 9", "কোনটিই নয়"],
+              answer: "16, 9",
+            },
+
+            {
+              question:
+                "দুটি ভেক্টরের লব্ধির মান সর্বনিম্ন হওয়ার জন্য তাদের অন্তর্ভূক্ত কোণ কত হতে হবে?",
+              options: ["90°", "270°", "0°", "180°"],
+              answer: "180°",
+            },
+
+            {
+              question:
+                "যদি P = 2i+4j-5k এবং Q = i+2j+3k হয় তবে এদের মধ্যবর্তী কোণ নির্ণয় কর।",
+              options: ["78.51°", "105.25°", "11.49°", "101.49°"],
+              answer: "101.49°",
+            },
+
+            {
+              question:
+                "ভেক্টর A, B ও C এর মান যথাক্রমে 12, 5 ও 13 এবং A+B=C | A ও B ভেক্টরদ্বয়ের মধ্যে মধ্যবর্তী কোণের মান কত?",
+              options: ["π/2", "π/3", "π/4", "π/6"],
+              answer: "π/2",
+            },
+
+            {
+              question: "দুটি ভেক্টর একই দিকে ক্রিয়ারত থাকলে লব্ধির মান হবে-",
+              options: ["সর্বাধিক", "সর্বনিম্ন", "শূন্য", "পরিবর্তন হবে না"],
+              answer: "সর্বাধিক",
+            },
+
+            {
+              question: "দুটি ভেক্টর একই দিকে ক্রিয়ারত থাকলে লব্ধির মান হবে-",
+              options: ["সর্বাধিক", "সর্বনিম্ন", "শূন্য", "কোনটিই নয়"],
+              answer: "সর্বাধিক",
+            },
+
+            {
+              question:
+                "10N এবং 15N মানের দুইটি বল একটি কণার উপর প্রযুক্ত হলে নিম্নের কোন বলটি কণার উপর লব্ধি হতে পারে না?",
+              options: ["25N", "30N", "15N", "20N"],
+              answer: "30N",
+            },
+
+            {
+              question: "স্কেলার রাশি কোনটি?",
+              options: ["ত্বরণ", "বেগ", "সরণ", "দূরত্ব"],
+              answer: "দূরত্ব",
+            },
+
+            {
+              question: "দুটি ভেক্টরের যোগফল নির্ণয়ে কোন সূত্র ব্যবহৃত হয়?",
+              options: [
+                "পিথাগোরাসের উপপাদ্য",
+                "নিউটনের সূত্র",
+                "ওহমের সূত্র",
+                "হুকের সূত্র",
+              ],
+              answer: "পিথাগোরাসের উপপাদ্য",
+            },
+
+            {
+              question:
+                "ভেক্টরের মান ও দিক উভয়ই থাকে — এটি কোন রাশির বৈশিষ্ট্য?",
+              options: ["স্কেলার", "ভেক্টর", "ধ্রুবক", "মাত্রাহীন"],
+              answer: "ভেক্টর",
+            },
+
+            {
+              question: "সমবেগে বৃত্তীয় গতিতে কোন রাশি পরিবর্তিত হয়?",
+              options: ["দ্রুতি", "বেগ", "ভর", "সময়"],
+              answer: "বেগ",
+            },
+
+            {
+              question:
+                "দুটি সমান মানের ভেক্টরের মধ্যবর্তী কোণ 90° হলে লব্ধির মান কত হবে?",
+              options: ["A", "A√2", "2A", "0"],
+              answer: "A√2",
+            },
+
+            {
+              question: "নিচের কোনটি একক ভেক্টর?",
+              options: [
+                "যার মান 0",
+                "যার মান 1",
+                "যার দিক নেই",
+                "যার মান অসীম",
+              ],
+              answer: "যার মান 1",
+            },
+
+            {
+              question:
+                "ভেক্টরের উপাংশ নির্ণয়ে কোন ত্রিকোণমিতিক ফাংশন ব্যবহৃত হয়?",
+              options: ["sin ও cos", "tan", "cot", "sec"],
+              answer: "sin ও cos",
+            },
+
+            {
+              question: "দুটি বিপরীতমুখী সমান ভেক্টরের লব্ধি কত?",
+              options: ["1", "2", "0", "অসীম"],
+              answer: "0",
+            },
+
+            {
+              question: "নিচের কোনটি ভেক্টর যোগের ত্রিভুজ সূত্রের চিত্র?",
+              image: "images/vector3.png",
+              options: ["চিত্র A", "চিত্র B", "চিত্র C", "চিত্র D"],
+              answer: "চিত্র A",
+            },
+          ],
+        },
+      };
+
+      let currentQuestions = [];
+
+      function shuffleArray(array) {
+        return array.sort(() => Math.random() - 0.5);
+      }
+
+      function startExam() {
+        const subject = document.getElementById("subjectSelect").value;
+        const topic = document.getElementById("topicSelect").value;
+
+        document.getElementById("subjectName").innerText =
+          "Subject: " + subject.toUpperCase();
+        document.getElementById("topicName").innerText =
+          "Topic: " + topic.toUpperCase();
+
+        let questions = questionBank[subject][topic];
+
+        questions = shuffleArray([...questions]);
+
+        currentQuestions = questions.slice(0, 10);
+
+        const container = document.getElementById("questionContainer");
+
+        container.innerHTML = "";
+
+        document.getElementById("result").innerHTML = "";
+
+        currentQuestions.forEach((q, index) => {
+          const div = document.createElement("div");
+          div.classList.add("question-box");
+
+          let html = `
+      <div class="question">
+        ${index + 1}. ${q.question}
+      </div>
+      <div class="options">
+    `;
+
+          if (q.image) {
+            html += `
+        <img src="${q.image}" style="width:100%; max-width:300px; margin-bottom:15px; border-radius:10px; border:1px solid #ccc;">
+      `;
+          }
+
+          q.options.forEach((option) => {
+            html += `
+        <label>
+          <input type="radio" name="q${index}" value="${option}">
+          ${option}
+        </label>
+      `;
+          });
+
+          html += `</div>`;
+
+          div.innerHTML = html;
+
+          container.appendChild(div);
+        });
+
+        document.getElementById("submitBtn").style.display = "block";
+      }
+
+      function submitExam() {
+        let score = 0;
+
+        currentQuestions.forEach((q, index) => {
+          const selected = document.querySelector(
+            `input[name="q${index}"]:checked`,
+          );
+
+          if (selected && selected.value === q.answer) {
+            score++;
+          }
+        });
+
+        document.getElementById("result").innerHTML = `
+    Your Score: ${score} / ${currentQuestions.length}
+  `;
+      }
+    </script>
+  </body>
+</html>
