@@ -3,485 +3,1082 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fusion English Point - Online Exam</title>
+    <title>Fusion Exam System</title>
     <style>
+      :root {
+        color-scheme: light;
+        --text: #eff6ff;
+        --muted: #cbd5e1;
+      }
+
       * {
+        box-sizing: border-box;
+        font-family: "Segoe UI", Arial, sans-serif;
         margin: 0;
         padding: 0;
-        box-sizing: border-box;
-        font-family: Arial, sans-serif;
       }
-
       body {
-        background: #f4f7fb;
-        padding: 20px;
+        min-height: 100vh;
+        background:
+          radial-gradient(
+            circle at top,
+            rgba(56, 189, 248, 0.15),
+            transparent 25%
+          ),
+          linear-gradient(135deg, #020617 0%, #0f172a 45%, #111827 100%);
+        color: var(--text);
+        padding: 18px;
       }
-
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
       .container {
-        max-width: 900px;
-        margin: auto;
-        background: #fff;
-        padding: 25px;
-        border-radius: 15px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        max-width: 1100px;
+        margin: 0 auto;
       }
-
-      h1 {
-        text-align: center;
-        margin-bottom: 10px;
-        color: #1e3a8a;
-      }
-
-      .subtitle {
-        text-align: center;
-        margin-bottom: 25px;
-        color: #555;
-      }
-
-      .controls {
-        display: flex;
-        gap: 15px;
-        flex-wrap: wrap;
-        margin-bottom: 20px;
-      }
-
-      select,
-      button {
-        padding: 12px;
-        border-radius: 10px;
-        border: 1px solid #ccc;
-        font-size: 16px;
-      }
-
-      button {
-        background: #2563eb;
-        color: white;
-        border: none;
-        cursor: pointer;
-        transition: 0.3s;
-      }
-
-      button:hover {
-        background: #1d4ed8;
-      }
-
-      .question-box {
-        background: #f8fafc;
-        border-left: 5px solid #2563eb;
-        padding: 15px;
-        margin-bottom: 15px;
-        border-radius: 10px;
-      }
-
-      .question {
-        font-size: 18px;
-        margin-bottom: 10px;
-        font-weight: bold;
-      }
-
-      .options label {
-        display: block;
-        padding: 10px;
-        background: white;
-        border: 1px solid #ddd;
-        border-radius: 8px;
-        margin-bottom: 8px;
-        cursor: pointer;
-        transition: 0.3s;
-      }
-
-      .options label:hover {
-        background: #e0edff;
-      }
-
-      .result {
-        margin-top: 20px;
-        font-size: 20px;
-        font-weight: bold;
-        text-align: center;
-        color: green;
-      }
-
-      .top-bar {
+      .topbar {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 20px;
-        flex-wrap: wrap;
-        gap: 10px;
+        gap: 12px;
+        margin-bottom: 18px;
       }
-
       .badge {
-        background: #2563eb;
-        color: white;
-        padding: 10px 15px;
-        border-radius: 10px;
-        font-weight: bold;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.12);
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        color: var(--text);
+        font-size: 13px;
       }
-
-      @media (max-width: 600px) {
-        .controls {
-          flex-direction: column;
+      .pill {
+        display: inline-block;
+        border-radius: 999px;
+        padding: 6px 10px;
+        background: rgba(56, 189, 248, 0.12);
+        color: #dbeafe;
+        border: 1px solid rgba(56, 189, 248, 0.25);
+        font-size: 12px;
+      }
+      .card {
+        background: linear-gradient(
+          145deg,
+          rgba(15, 23, 42, 0.96),
+          rgba(30, 41, 59, 0.96)
+        );
+        border: 1px solid rgba(148, 163, 184, 0.15);
+        border-radius: 24px;
+        box-shadow: 0 18px 45px rgba(15, 23, 42, 0.45);
+        padding: 24px;
+        margin-top: 16px;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 18px;
+        align-items: stretch;
+      }
+      .hero-copy h1 {
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        line-height: 1.12;
+        margin-bottom: 10px;
+      }
+      .hero-copy p {
+        color: var(--muted);
+        line-height: 1.6;
+        font-size: 1rem;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-top: 16px;
+      }
+      .stat {
+        background: rgba(148, 163, 184, 0.08);
+        border: 1px solid rgba(148, 163, 184, 0.14);
+        border-radius: 18px;
+        padding: 14px;
+      }
+      .stat strong {
+        display: block;
+        font-size: 1.2rem;
+        color: #fff;
+      }
+      .stat span {
+        font-size: 0.92rem;
+        color: var(--muted);
+      }
+      .mini-card {
+        background: rgba(148, 163, 184, 0.08);
+        border: 1px solid rgba(148, 163, 184, 0.14);
+        border-radius: 18px;
+        padding: 16px;
+      }
+      .mini-card h3 {
+        font-size: 1rem;
+        margin-bottom: 8px;
+        color: #fff;
+      }
+      .mini-card ul {
+        list-style: none;
+        display: grid;
+        gap: 8px;
+        color: var(--muted);
+      }
+      .mini-card li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.95rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 12px;
+      }
+      .subject-box {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+        background: rgba(148, 163, 184, 0.08);
+        border: 1px solid rgba(148, 163, 184, 0.14);
+        border-radius: 18px;
+        padding: 12px;
+      }
+      .subject-box label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #eff6ff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .subject-box small {
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+      .topic-chip {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        background: rgba(148, 163, 184, 0.08);
+        border: 1px solid rgba(148, 163, 184, 0.14);
+        border-radius: 16px;
+        padding: 10px;
+      }
+      .topic-chip input {
+        margin-top: 2px;
+        accent-color: #38bdf8;
+      }
+      .topic-chip span {
+        color: #fff;
+        font-weight: 600;
+        display: block;
+      }
+      .topic-chip small {
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+      button {
+        border: none;
+        border-radius: 12px;
+        padding: 12px 18px;
+        font-weight: 700;
+        cursor: pointer;
+        color: #082f49;
+        background: linear-gradient(135deg, #67e8f9, #818cf8);
+        transition:
+          transform 0.15s ease,
+          opacity 0.15s ease;
+      }
+      button:hover {
+        transform: translateY(-1px);
+        opacity: 0.95;
+      }
+      .btn-row {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .ghost {
+        background: rgba(148, 163, 184, 0.12);
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        color: #fff;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .question-card {
+        background: rgba(148, 163, 184, 0.08);
+        border: 1px solid rgba(148, 163, 184, 0.14);
+        border-radius: 18px;
+        padding: 14px 14px 10px;
+        margin-bottom: 12px;
+      }
+      .question-card h3 {
+        font-size: 1rem;
+        line-height: 1.45;
+        color: #fff;
+        margin-bottom: 8px;
+      }
+      .option {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 8px 10px;
+        border-radius: 12px;
+        background: rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(148, 163, 184, 0.14);
+        margin-top: 6px;
+      }
+      .option input {
+        margin-top: 3px;
+        accent-color: #38bdf8;
+      }
+      .option label {
+        color: #eff6ff;
+        cursor: pointer;
+        font-size: 0.97rem;
+      }
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+      #timer {
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        z-index: 10;
+        background: linear-gradient(135deg, #ef4444, #f97316);
+        color: #fff;
+        padding: 10px 12px;
+        border-radius: 12px;
+        font-weight: 800;
+        box-shadow: 0 10px 25px rgba(239, 68, 68, 0.35);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .result-box {
+        display: grid;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .result-box .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(148, 163, 184, 0.08);
+        border: 1px solid rgba(148, 163, 184, 0.14);
+        border-radius: 14px;
+        padding: 10px 12px;
+        color: #fff;
+      }
+      .score-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 999px;
+        background: rgba(34, 197, 94, 0.12);
+        border: 1px solid rgba(34, 197, 94, 0.25);
+        color: #bbf7d0;
+        font-weight: 700;
+      }
+      .warn-badge {
+        background: rgba(245, 158, 11, 0.12);
+        border-color: rgba(245, 158, 11, 0.25);
+        color: #fde68a;
+      }
+      @media (max-width: 920px) {
+        .hero {
+          grid-template-columns: 1fr;
         }
-
-        select,
-        button {
-          width: 100%;
+      }
+      @media (max-width: 640px) {
+        .topbar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .stats {
+          grid-template-columns: 1fr;
+        }
+        .btn-row {
+          justify-content: flex-start;
         }
       }
     </style>
   </head>
   <body>
+    <div id="timer" class="hidden">15:00</div>
+
     <div class="container">
-      <h1>Fusion English Point</h1>
-      <p class="subtitle">Online Exam System</p>
-
-      <div class="top-bar">
-        <div class="badge" id="subjectName">Subject: PHYSICS</div>
-        <div class="badge" id="topicName">Topic: VECTOR</div>
+      <div class="topbar">
+        <div>
+          <div class="badge">
+            Fusion Exam System • Practice with selected subjects and topics
+          </div>
+          <div style="margin-top: 8px; color: #cbd5e1; font-size: 0.95rem">
+            Select one or more subjects, pick the topics you want, then answer
+            15 random questions from those topics only.
+          </div>
+        </div>
+        <a class="pill" href="index.html">← Back to home</a>
       </div>
 
-      <div class="controls">
-        <select id="subjectSelect">
-          <option value="physics">Physics 1st Paper</option>
-        </select>
+      <div class="card" id="subjectSection">
+        <div class="hero">
+          <div class="hero-copy">
+            <h1>
+              একটা smart exam system, যেখানে আপনি নিজের পছন্দমতো বিষয় ও টপিক
+              বেছে নেবেন
+            </h1>
+            <p>
+              পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান, ICT, English — সবগুলো থেকে
+              একাধিক বিষয় এবং টপিক বেছে নিয়ে ১৫টি র‍্যান্ডম প্রশ্নের exam দিন।
+              শুধুমাত্র আপনার নির্বাচিত বিষয় ও টপিক থেকেই প্রশ্ন আসবে।
+            </p>
+            <div class="stats">
+              <div class="stat">
+                <strong>15</strong><span>Random questions</span>
+              </div>
+              <div class="stat"><strong>8</strong><span>Subjects</span></div>
+              <div class="stat"><strong>16</strong><span>Topics</span></div>
+              <div class="stat">
+                <strong>Instant</strong><span>Result summary</span>
+              </div>
+            </div>
+          </div>
+          <div class="mini-card">
+            <h3>How it works</h3>
+            <ul>
+              <li>✔️ একাধিক বিষয় একসাথে select করতে পারবেন</li>
+              <li>✔️ প্রতি বিষয় থেকেই টপিক বেছে নিতে পারবেন</li>
+              <li>✔️ প্রশ্ন set auto shuffle হবে</li>
+              <li>✔️ ১৫টি প্রশ্নের পরে result দেখাবে</li>
+            </ul>
+          </div>
+        </div>
 
-        <select id="topicSelect">
-          <option value="vector">Chapter 1 : Vector</option>
-        </select>
+        <div style="margin-top: 18px">
+          <h2 style="margin-bottom: 10px; font-size: 1.2rem">
+            Select Subjects
+          </h2>
+          <div class="grid">
+            <div class="subject-box">
+              <label
+                ><input type="checkbox" value="physics1" /> পদার্থবিজ্ঞান ১ম
+                পত্র</label
+              ><small>Vector, Motion, Force</small>
+            </div>
+            <div class="subject-box">
+              <label
+                ><input type="checkbox" value="physics2" /> পদার্থবিজ্ঞান ২য়
+                পত্র</label
+              ><small>Current, Electricity</small>
+            </div>
+            <div class="subject-box">
+              <label
+                ><input type="checkbox" value="chemistry1" /> রসায়ন ১ম
+                পত্র</label
+              ><small>Atom, Bond</small>
+            </div>
+            <div class="subject-box">
+              <label
+                ><input type="checkbox" value="chemistry2" /> রসায়ন ২য়
+                পত্র</label
+              ><small>Organic, Hydrocarbon</small>
+            </div>
+            <div class="subject-box">
+              <label
+                ><input type="checkbox" value="biology1" /> জীববিজ্ঞান ১ম
+                পত্র</label
+              ><small>Cell, Tissue</small>
+            </div>
+            <div class="subject-box">
+              <label
+                ><input type="checkbox" value="biology2" /> জীববিজ্ঞান ২য়
+                পত্র</label
+              ><small>Genetics, Evolution</small>
+            </div>
+            <div class="subject-box">
+              <label><input type="checkbox" value="ict" /> ICT</label
+              ><small>Database, Programming</small>
+            </div>
+            <div class="subject-box">
+              <label><input type="checkbox" value="english" /> English</label
+              ><small>Grammar, Vocabulary</small>
+            </div>
+          </div>
+        </div>
 
-        <button onclick="startExam()">Start Exam</button>
+        <div class="btn-row">
+          <button onclick="loadTopics()">Next Step →</button>
+        </div>
       </div>
 
-      <div id="questionContainer"></div>
+      <div class="card hidden" id="topicSection">
+        <div class="meta-row">
+          <div>
+            <h2 style="font-size: 1.2rem; margin-bottom: 4px">Select Topics</h2>
+            <p style="color: var(--muted); font-size: 0.95rem">
+              Only the topics under your selected subjects will appear here.
+            </p>
+          </div>
+          <span class="pill">Choose one or more topics</span>
+        </div>
+        <div id="topicContainer" class="grid"></div>
+        <div class="btn-row">
+          <button class="ghost" onclick="backToSubjects()">← Back</button>
+          <button onclick="startExam()">Start Exam</button>
+        </div>
+      </div>
 
-      <button
-        id="submitBtn"
-        onclick="submitExam()"
-        style="display: none; width: 100%; margin-top: 15px"
-      >
-        Submit Exam
-      </button>
+      <div class="card hidden" id="examSection">
+        <div class="meta-row">
+          <div>
+            <h2 style="font-size: 1.2rem; margin-bottom: 4px">Exam</h2>
+            <p style="color: var(--muted); font-size: 0.95rem">
+              Answer all 15 questions. The timer will auto-submit when it
+              reaches zero.
+            </p>
+          </div>
+          <span class="pill" id="examSummary">15 questions</span>
+        </div>
+        <div id="questionContainer"></div>
+        <div class="btn-row">
+          <button onclick="submitExam()">Submit Exam</button>
+        </div>
+      </div>
 
-      <div class="result" id="result"></div>
-    </div>
-
-    <div style="text-align: center; margin-top: 30px">
-      <a
-        href="index.html"
-        style="
-          display: inline-block;
-          padding: 14px 35px;
-          background: linear-gradient(135deg, #2563eb, #38bdf8);
-          color: white;
-          text-decoration: none;
-          border-radius: 12px;
-          font-size: 18px;
-          font-weight: bold;
-          transition: 0.3s;
-          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-        "
-      >
-        ← Back To Home
-      </a>
+      <div class="card hidden" id="resultSection">
+        <h2 style="font-size: 1.2rem; margin-bottom: 10px">Result</h2>
+        <div class="result-box">
+          <div class="row">
+            <strong>Your Score</strong
+            ><span id="score" class="score-badge">0/0</span>
+          </div>
+          <div class="row">
+            <strong>Correct Answers</strong><span id="correct">0</span>
+          </div>
+          <div class="row">
+            <strong>Wrong Answers</strong><span id="wrong">0</span>
+          </div>
+          <div class="row">
+            <strong>Selected Subjects / Topics</strong
+            ><span id="summaryText">—</span>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="ghost" onclick="resetExam()">Try Another Exam</button>
+          <button onclick="location.reload()">Start Over</button>
+        </div>
+      </div>
     </div>
 
     <script>
+      const subjectLabels = {
+        physics1: "পদার্থবিজ্ঞান ১ম পত্র",
+        physics2: "পদার্থবিজ্ঞান ২য় পত্র",
+        chemistry1: "রসায়ন ১ম পত্র",
+        chemistry2: "রসায়ন ২য় পত্র",
+        biology1: "জীববিজ্ঞান ১ম পত্র",
+        biology2: "জীববিজ্ঞান ২য় পত্র",
+        ict: "ICT",
+        english: "English",
+      };
+
       const questionBank = {
-        physics: {
+        physics1: {
           vector: [
             {
-              question: "ভেক্টর রাশির সঠিক উদাহরণ কোনটি?",
-              options: ["ভর", "সময়", "বল", "তাপমাত্রা"],
-              answer: "বল",
-            },
-
-            {
-              question:
-                "5 একক এবং 6 একক মানের দুটি ভেক্টর কোন বিন্দুতে 60° কোণে ক্রিয়াশীল। ভেক্টর দুটির ডট গুণফল (A.B) কত?",
-              options: ["35", "20", "25", "15"],
-              answer: "15",
-            },
-
-            {
-              question: "কোনো ভেক্টর ক্ষেত্রের কার্ল – এর নথিমাত্রা কত?",
-              options: ["শূন্য", "অসীম", "সসীম", "অনির্দিষ্ট"],
-              answer: "শূন্য",
-            },
-
-            {
-              question:
-                "A = 5i+2j-3k এবং B = 15i+aj-9k ভেক্টরদ্বয় পরস্পর সমান্তরাল হলে ‘a’ এর মান কত?",
-              options: ["4", "6", "5", "7"],
-              answer: "6",
-            },
-
-            {
-              question: "স্কেলারের গুনফল বিনিময় সূত্র-",
-              options: ["মেনে চলে না", "মেনে চলে", "A এবং B উভয়ই", "কোনটিই নয়"],
-              answer: "মেনে চলে",
-            },
-
-            {
-              question:
-                "দুটি ভেক্টরের গুণফল শূন্য হলে ভেক্টরের মধ্যবর্তী কোণ কোনটি?",
-              options: ["0°", "30°", "90°", "60°"],
-              answer: "0°",
-            },
-
-            {
-              question:
-                "যদি A = 2i+αj+k এবং B = -2i+j-2k পরস্পর লম্ব হয় তবে α এর মান হবে-",
-              options: ["-4", "-6", "6", "-2"],
-              answer: "6",
-            },
-
-            {
-              question:
-                "কোনো স্থানে বাতাস 30 km/hr বেগে পশ্চিম দিকের সাথে 45° কোণে দক্ষিণ দিকে বইছে। বাতাসের বেগের পূর্বমূখী উপাংশের মান কত km/hr?",
-              options: ["10.25", "17.35", "21.21", "25.32"],
-              answer: "21.21",
-            },
-
-            {
-              question:
-                "দুই সমমানেরে ভেক্টর, একটি বিন্দুতে ক্রিয়াশীল। এদের লব্ধির মান যে কোন একটি ভেক্টরের মানের সমান হলে মধ্যবর্তী কোণ কত?",
-              options: ["0°", "45°", "90°", "120°"],
-              answer: "120°",
-            },
-
-            {
-              question:
-                "দুটি সমমানের ভেক্টর একটি বিন্দুতে ক্রিয়াশীল। তারা পরস্পর 240° কোণে ক্রিয়া করে। উহাদের লব্দির দিক-",
-              options: ["180°", "90°", "120°", "240°"],
-              answer: "120°",
-            },
-
-            {
-              question:
-                "একটা কাঠের খন্ডকে আনুভূমিকের সাথে 60° কোণে 200N বল দ্বারা টানা হচ্ছে। বস্তুটির উপর আনুভূমিকের দিকে কার্যকারী বল কত?",
-              options: ["200N", "100N", "174N", "zero(0)"],
-              answer: "100N",
-            },
-
-            {
-              question:
-                "দুইটি বলের লব্ধির মান 50N । বল দুইটির মধ্যে ছোট বলটির মান 30N এবং লব্ধি বলের লম্ব বরাবর ক্রিয়া করে। বড় বলটির মান কত?",
-              options: ["40N", "45N", "50N", "60N"],
-              answer: "40N",
-            },
-
-            {
-              question:
-                "একটি লনরোলার টানা ও ঠেলার জন্য অনুভূমিকের সাথে 30° কোণে 20N বল প্রয়োগ করা হলো। টানার সময় ওজন ঠেলা অপেক্ষা কম হবে-",
-              options: ["20N", "10N", "15N", "12.5N"],
-              answer: "20N",
-            },
-
-            {
-              question:
-                "দুটি ভেক্টর রাশির প্রত্যেকটির মান 7 একক। এরা পরস্পর 120° কোণে থেকে একই সাথে কোন বিন্দুতে ক্রিয়াশীল। এদের লব্ধির মান হবে-",
-              options: ["8", "7", "9", "10"],
-              answer: "7",
-            },
-
-            {
-              question:
-                "দুটি ভেক্টরের লব্ধির সর্বোচ্চ মান 25 একক এবং সর্বনিম্ন মান 7 একক। ভেক্টর দুটির মান কত?",
-              options: ["25, 18", "14, 7", "16, 9", "কোনটিই নয়"],
-              answer: "16, 9",
-            },
-
-            {
-              question:
-                "দুটি ভেক্টরের লব্ধির মান সর্বনিম্ন হওয়ার জন্য তাদের অন্তর্ভূক্ত কোণ কত হতে হবে?",
-              options: ["90°", "270°", "0°", "180°"],
-              answer: "180°",
-            },
-
-            {
-              question:
-                "যদি P = 2i+4j-5k এবং Q = i+2j+3k হয় তবে এদের মধ্যবর্তী কোণ নির্ণয় কর।",
-              options: ["78.51°", "105.25°", "11.49°", "101.49°"],
-              answer: "101.49°",
-            },
-
-            {
-              question:
-                "ভেক্টর A, B ও C এর মান যথাক্রমে 12, 5 ও 13 এবং A+B=C | A ও B ভেক্টরদ্বয়ের মধ্যে মধ্যবর্তী কোণের মান কত?",
-              options: ["π/2", "π/3", "π/4", "π/6"],
-              answer: "π/2",
-            },
-
-            {
-              question: "দুটি ভেক্টর একই দিকে ক্রিয়ারত থাকলে লব্ধির মান হবে-",
-              options: ["সর্বাধিক", "সর্বনিম্ন", "শূন্য", "পরিবর্তন হবে না"],
-              answer: "সর্বাধিক",
-            },
-
-            {
-              question: "দুটি ভেক্টর একই দিকে ক্রিয়ারত থাকলে লব্ধির মান হবে-",
-              options: ["সর্বাধিক", "সর্বনিম্ন", "শূন্য", "কোনটিই নয়"],
-              answer: "সর্বাধিক",
-            },
-
-            {
-              question:
-                "10N এবং 15N মানের দুইটি বল একটি কণার উপর প্রযুক্ত হলে নিম্নের কোন বলটি কণার উপর লব্ধি হতে পারে না?",
-              options: ["25N", "30N", "15N", "20N"],
-              answer: "30N",
-            },
-
-            {
-              question: "স্কেলার রাশি কোনটি?",
-              options: ["ত্বরণ", "বেগ", "সরণ", "দূরত্ব"],
-              answer: "দূরত্ব",
-            },
-
-            {
-              question: "দুটি ভেক্টরের যোগফল নির্ণয়ে কোন সূত্র ব্যবহৃত হয়?",
+              question: "ভেক্টর কী?",
               options: [
-                "পিথাগোরাসের উপপাদ্য",
-                "নিউটনের সূত্র",
-                "ওহমের সূত্র",
-                "হুকের সূত্র",
+                "দৈর্ঘ্য ও দিকযুক্ত রাশি",
+                "শুধু দৈর্ঘ্যবিশিষ্ট রাশি",
+                "শুধু দিকবিশিষ্ট রাশি",
+                "কোনোটিই নয়",
               ],
-              answer: "পিথাগোরাসের উপপাদ্য",
+              answer: 0,
             },
-
+            {
+              question: "দুটি ভেক্টরের যোগফল সর্বাধিক হলে তাদের মধ্যে কোণ কত?",
+              options: ["0°", "45°", "90°", "180°"],
+              answer: 0,
+            },
+            {
+              question: "ভেক্টরের মানকে কী বলে?",
+              options: ["দৈর্ঘ্য", "বেগ", "বেগের দিক", "ভর"],
+              answer: 0,
+            },
+          ],
+          motion: [
+            {
+              question: "বেগের SI একক কী?",
+              options: ["m/s", "m", "kg", "N"],
+              answer: 0,
+            },
             {
               question:
-                "ভেক্টরের মান ও দিক উভয়ই থাকে — এটি কোন রাশির বৈশিষ্ট্য?",
-              options: ["স্কেলার", "ভেক্টর", "ধ্রুবক", "মাত্রাহীন"],
-              answer: "ভেক্টর",
+                "প্রাথমিক বেগ শূন্য হলে একটি বস্তুর পড়ন্ত গতিবেগের সূত্র কী?",
+              options: ["v = gt", "v = u + at", "s = ut + 1/2 at²", "F = ma"],
+              answer: 0,
             },
-
             {
-              question: "সমবেগে বৃত্তীয় গতিতে কোন রাশি পরিবর্তিত হয়?",
-              options: ["দ্রুতি", "বেগ", "ভর", "সময়"],
-              answer: "বেগ",
-            },
-
-            {
-              question:
-                "দুটি সমান মানের ভেক্টরের মধ্যবর্তী কোণ 90° হলে লব্ধির মান কত হবে?",
-              options: ["A", "A√2", "2A", "0"],
-              answer: "A√2",
-            },
-
-            {
-              question: "নিচের কোনটি একক ভেক্টর?",
+              question: "গতির ক্ষেত্রে দূরত্ব ও সরণ-এর মধ্যে পার্থক্য কী?",
               options: [
-                "যার মান 0",
-                "যার মান 1",
-                "যার দিক নেই",
-                "যার মান অসীম",
+                "দূরত্ব স্কেলার, সরণ ভেক্টর",
+                "দূরত্ব ভেক্টর, সরণ স্কেলার",
+                "দুটোই ভেক্টর",
+                "দুটোই স্কেলার",
               ],
-              answer: "যার মান 1",
+              answer: 0,
             },
-
+          ],
+          force: [
             {
-              question:
-                "ভেক্টরের উপাংশ নির্ণয়ে কোন ত্রিকোণমিতিক ফাংশন ব্যবহৃত হয়?",
-              options: ["sin ও cos", "tan", "cot", "sec"],
-              answer: "sin ও cos",
+              question: "নিউটনের দ্বিতীয় সূত্র কী?",
+              options: ["F = ma", "F = mv", "F = mgh", "F = mg"],
+              answer: 0,
             },
-
             {
-              question: "দুটি বিপরীতমুখী সমান ভেক্টরের লব্ধি কত?",
-              options: ["1", "2", "0", "অসীম"],
-              answer: "0",
+              question: "একক বলের প্রভাবে বস্তুতে কী ঘটে?",
+              options: [
+                "বেগ পরিবর্তন হয়",
+                "ভর পরিবর্তন হয়",
+                "দূরত্ব স্থির থাকে",
+                "কোনোটিই নয়",
+              ],
+              answer: 0,
             },
-
             {
-              question: "নিচের কোনটি ভেক্টর যোগের ত্রিভুজ সূত্রের চিত্র?",
-              image: "images/vector3.png",
-              options: ["চিত্র A", "চিত্র B", "চিত্র C", "চিত্র D"],
-              answer: "চিত্র A",
+              question: "গতি আরাম করে না—এটি কোন সূত্রের ভিত্তি?",
+              options: [
+                "নিউটনের ১ম সূত্র",
+                "নিউটনের ২য় সূত্র",
+                "নিউটনের ৩য় সূত্র",
+                "কাজের সূত্র",
+              ],
+              answer: 0,
+            },
+          ],
+        },
+        physics2: {
+          current: [
+            {
+              question: "তড়িৎপ্রবাহের SI একক কী?",
+              options: ["অ্যাম্পিয়ার", "ভোল্ট", "ওহম", "ওয়াট"],
+              answer: 0,
+            },
+            {
+              question: "১ অ্যাম্পিয়ার কত কুলম্ব/সেকেন্ড?",
+              options: [
+                "১ কুলম্ব/সেকেন্ড",
+                "১০ কুলম্ব/সেকেন্ড",
+                "০.১ কুলম্ব/সেকেন্ড",
+                "১০০ কুলম্ব/সেকেন্ড",
+              ],
+              answer: 0,
+            },
+            {
+              question: "বৈদ্যুতিক বর্তনীতে রোধ কী?",
+              options: ["প্রবাহের বাধা", "বিভব পার্থক্য", "শক্তি", "ভর"],
+              answer: 0,
+            },
+          ],
+          electricity: [
+            {
+              question: "ওহমের সূত্রটি কী?",
+              options: ["V = IR", "P = VI", "E = mc²", "F = ma"],
+              answer: 0,
+            },
+            {
+              question: "ভোল্টের SI একক কী?",
+              options: ["ভোল্ট", "অ্যাম্পিয়ার", "ওহম", "জুল"],
+              answer: 0,
+            },
+            {
+              question: "একটি কন্ডাক্টরে প্রবাহের হার বাড়লে রোধ কী হয়?",
+              options: ["বাড়ে", "কমে", "পরিবর্তন হয় না", "শূন্য হয়"],
+              answer: 1,
+            },
+          ],
+        },
+        chemistry1: {
+          atom: [
+            {
+              question: "পরমাণুর কেন্দ্রীয় অংশ কী?",
+              options: ["নিউক্লিয়াস", "ইলেকট্রন", "প্রোটন", "নিউট্রন"],
+              answer: 0,
+            },
+            {
+              question: "প্রোটনের চার্জ কী?",
+              options: ["ধনাত্মক", "ঋণাত্মক", "নিরপেক্ষ", "কোনোটিই নয়"],
+              answer: 0,
+            },
+            {
+              question: "ইলেকট্রন কেমন চার্জের?",
+              options: ["ঋণাত্মক", "ধনাত্মক", "নিরপেক্ষ", "কোনোটিই নয়"],
+              answer: 0,
+            },
+          ],
+          bond: [
+            {
+              question: "আয়নিক বন্ধন সাধারণত কীসের মধ্যে তৈরি হয়?",
+              options: [
+                "ধাতু ও অধাতু",
+                "দুটি ধাতু",
+                "দুটি অধাতু",
+                "তিনটি উপাদান",
+              ],
+              answer: 0,
+            },
+            {
+              question: "সহযোজী বন্ধন কী?",
+              options: [
+                "ইলেকট্রন ভাগাভাগি করে গঠিত বন্ধন",
+                "প্রোটন বদল করে গঠিত",
+                "শুধু ধাতুতে দেখা যায়",
+                "কোনোটিই নয়",
+              ],
+              answer: 0,
+            },
+            {
+              question: "NaCl-এর বন্ধন কী ধরনের?",
+              options: ["আয়নিক", "সহযোজী", "ধাতব", "হাইড্রোজেন"],
+              answer: 0,
+            },
+          ],
+        },
+        chemistry2: {
+          organic: [
+            {
+              question: "জৈব যৌগের মূল উপাদান কী?",
+              options: ["কার্বন", "সিলিকন", "তামা", "সোডিয়াম"],
+              answer: 0,
+            },
+            {
+              question: "মিথেনের সংকেত কী?",
+              options: ["CH4", "C2H6", "CO2", "H2O"],
+              answer: 0,
+            },
+            {
+              question: "অ্যালকেনের সাধারণ সূত্র কী?",
+              options: ["CnH2n", "CnH2n+2", "CnH2n-2", "CnHn"],
+              answer: 0,
+            },
+          ],
+          hydrocarbon: [
+            {
+              question: "হাইড্রোকার্বন কী?",
+              options: [
+                "কার্বন ও হাইড্রোজেনের যৌগ",
+                "কেবল অক্সিজেনের যৌগ",
+                "শুধু জলের যৌগ",
+                "কোনোটিই নয়",
+              ],
+              answer: 0,
+            },
+            {
+              question: "ইথেনের সংকেত কী?",
+              options: ["C2H4", "CH4", "C2H6", "C3H8"],
+              answer: 0,
+            },
+            {
+              question: "পেট্রোলিয়াম প্রধানত কী থেকে তৈরি?",
+              options: ["হাইড্রোকার্বন", "লবণ", "সিলিকা", "সোডা"],
+              answer: 0,
+            },
+          ],
+        },
+        biology1: {
+          cell: [
+            {
+              question: "কোষের কাজের একক কী?",
+              options: ["কোষ", "টিস্যু", "অঙ্গ", "অঙ্গপ্রত্যঙ্গ"],
+              answer: 0,
+            },
+            {
+              question: "সেলুলার শক্তির কেন্দ্র কী?",
+              options: [
+                "মাইটোকন্ড্রিয়া",
+                "রাইবোজোম",
+                "নিউক্লিয়াস",
+                "সাইটোপ্লাজম",
+              ],
+              answer: 0,
+            },
+            {
+              question: "কোষের বেঁচে থাকার মূল উপাদান কী?",
+              options: ["সাইটোপ্লাজম", "শুকনো মাটি", "পাথর", "কোনোটিই নয়"],
+              answer: 0,
+            },
+          ],
+          tissue: [
+            {
+              question: "টিস্যু কী?",
+              options: [
+                "একই কাজ করা কোষের সমষ্টি",
+                "শুধু লবণ",
+                "অঙ্গের রস",
+                "কোনোটিই নয়",
+              ],
+              answer: 0,
+            },
+            {
+              question: "কোনটি অঙ্গের অংশ?",
+              options: ["টিস্যু", "কোষ", "অণু", "সমুদ্র"],
+              answer: 0,
+            },
+            {
+              question: "মানুষের হাড়ের মূল কাজ কী?",
+              options: [
+                "সমর্থন ও সুরক্ষা",
+                "শুধু বেগ",
+                "শুধু গন্ধ",
+                "কোনোটিই নয়",
+              ],
+              answer: 0,
+            },
+          ],
+        },
+        biology2: {
+          genetics: [
+            {
+              question: "জিন কী?",
+              options: [
+                "বংশগতির একক",
+                "শক্তির একক",
+                "রক্তের একক",
+                "কোনোটিই নয়",
+              ],
+              answer: 0,
+            },
+            {
+              question: "DNA-এর পূর্ণরূপ কী?",
+              options: [
+                "Deoxyribonucleic Acid",
+                "Dioxyribonucleic Acid",
+                "Deoxyribose Acid",
+                "Dynamic Nucleus Acid",
+              ],
+              answer: 0,
+            },
+            {
+              question: "বংশগতিতে জিনের কাজ কী?",
+              options: [
+                "লক্ষণ নির্ধারণ করা",
+                "শুধু ঘুমানো",
+                "শুধু চলা",
+                "কোনোটিই নয়",
+              ],
+              answer: 0,
+            },
+          ],
+          evolution: [
+            {
+              question: "বিবর্তন কী?",
+              options: [
+                "প্রজাতির ধীরে ধীরে পরিবর্তন",
+                "শুধু রোগ",
+                "শুধু পাথর",
+                "কোনোটিই নয়",
+              ],
+              answer: 0,
+            },
+            {
+              question: "প্রজাতির জীববৈচিত্র্য কিভাবে তৈরি হয়?",
+              options: [
+                "বিবর্তনের মাধ্যমে",
+                "শুধু কম্পিউটারের মাধ্যমে",
+                "শুধু আবহাওয়ার মাধ্যমে",
+                "কোনোটিই নয়",
+              ],
+              answer: 0,
+            },
+            {
+              question: "বিবর্তনের ফলে প্রজাতিতে কী ঘটে?",
+              options: [
+                "সামঞ্জস্যপূর্ণ পরিবর্তন",
+                "শুধু রঙ পরিবর্তন",
+                "কোনো পরিবর্তন হয় না",
+                "এমন কিছু নয়",
+              ],
+              answer: 0,
+            },
+          ],
+        },
+        ict: {
+          database: [
+            {
+              question: "Database-এর পূর্ণরূপ কী?",
+              options: [
+                "Data Base",
+                "Digital Bank",
+                "Data Backup",
+                "Device Base",
+              ],
+              answer: 0,
+            },
+            {
+              question: "একটি table-এর row কী?",
+              options: ["Record", "Field", "Query", "Form"],
+              answer: 0,
+            },
+            {
+              question: "SQL-এর পূর্ণরূপ কী?",
+              options: [
+                "Structured Query Language",
+                "Simple Query Language",
+                "Store Query Logic",
+                "System Query List",
+              ],
+              answer: 0,
+            },
+          ],
+          programming: [
+            {
+              question: "HTML-এর মূল কাজ কী?",
+              options: [
+                "ওয়েব পেজের কাঠামো তৈরি করা",
+                "ডাটাবেস পরিচালনা",
+                "প্রোগ্রামিং ভাষা নয়",
+                "সিস্টেম চালানো",
+              ],
+              answer: 0,
+            },
+            {
+              question: "JavaScript দিয়ে কী করা হয়?",
+              options: [
+                "ইন্টারেক্টিভ ওয়েব কার্যক্রম",
+                "শুধু ছবি সংরক্ষণ",
+                "শুধু হার্ডওয়্যার",
+                "কোনোটিই নয়",
+              ],
+              answer: 0,
+            },
+            {
+              question: "Loop-এর ব্যবহার কী?",
+              options: [
+                "একই কাজ বারবার করা",
+                "শুধু ডাটা লেখা",
+                "শুধু আব্বার কাজ",
+                "কোনোটিই নয়",
+              ],
+              answer: 0,
+            },
+          ],
+        },
+        english: {
+          grammar: [
+            {
+              question: "Choose the correct sentence: ",
+              options: [
+                "She is a teacher.",
+                "She are a teacher.",
+                "She am a teacher.",
+                "She be a teacher.",
+              ],
+              answer: 0,
+            },
+            {
+              question: "Which word is a verb?",
+              options: ["Run", "Blue", "Happy", "Quickly"],
+              answer: 0,
+            },
+            {
+              question: "I ___ to school every day.",
+              options: ["go", "goes", "going", "gone"],
+              answer: 0,
+            },
+          ],
+          vocabulary: [
+            {
+              question: "The opposite of “happy” is:",
+              options: ["sad", "kind", "bright", "smart"],
+              answer: 0,
+            },
+            {
+              question: "“Brave” means:",
+              options: ["courageous", "lazy", "sad", "small"],
+              answer: 0,
+            },
+            {
+              question: "Which word means “very big”?",
+              options: ["enormous", "tiny", "thin", "weak"],
+              answer: 0,
             },
           ],
         },
       };
 
-      let currentQuestions = [];
+      let selectedSubjects = [];
+      let selectedTopics = [];
+      let examQuestions = [];
+      let timerHandle = null;
+      let timeLeft = 15 * 60;
 
-      function shuffleArray(array) {
-        return array.sort(() => Math.random() - 0.5);
+      function backToSubjects() {
+        topicSection.classList.add("hidden");
+        subjectSection.classList.remove("hidden");
+        clearTimer();
+      }
+
+      function clearTimer() {
+        if (timerHandle) clearInterval(timerHandle);
+        timerHandle = null;
+        timer.classList.add("hidden");
+      }
+
+      function loadTopics() {
+        selectedSubjects = [
+          ...document.querySelectorAll("#subjectSection input:checked"),
+        ].map((cb) => cb.value);
+
+        if (selectedSubjects.length === 0) {
+          alert("Please select at least one subject.");
+          return;
+        }
+
+        topicContainer.innerHTML = "";
+        selectedSubjects.forEach((subject) => {
+          const topicList = Object.keys(questionBank[subject] || {});
+          if (!topicList.length) {
+            topicContainer.innerHTML += `<div class="topic-chip"><div><span>${subjectLabels[subject] || subject}</span><small>No questions added yet.</small></div></div>`;
+            return;
+          }
+          topicList.forEach((topic) => {
+            topicContainer.innerHTML += `
+              <label class="topic-chip">
+                <input type="checkbox" value="${subject}|${topic}">
+                <span>
+                  ${subjectLabels[subject] || subject}<br>
+                  <small>${topic}</small>
+                </span>
+              </label>`;
+          });
+        });
+
+        subjectSection.classList.add("hidden");
+        topicSection.classList.remove("hidden");
       }
 
       function startExam() {
-        const subject = document.getElementById("subjectSelect").value;
-        const topic = document.getElementById("topicSelect").value;
+        selectedTopics = [
+          ...document.querySelectorAll("#topicSection input:checked"),
+        ].map((cb) => cb.value);
 
-        document.getElementById("subjectName").innerText =
-          "Subject: " + subject.toUpperCase();
-        document.getElementById("topicName").innerText =
-          "Topic: " + topic.toUpperCase();
+        if (selectedTopics.length === 0) {
+          alert("Please select at least one topic.");
+          return;
+        }
 
-        let questions = questionBank[subject][topic];
-
-        questions = shuffleArray([...questions]);
-
-        currentQuestions = questions.slice(0, 10);
-
-        const container = document.getElementById("questionContainer");
-
-        container.innerHTML = "";
-
-        document.getElementById("result").innerHTML = "";
-
-        currentQuestions.forEach((q, index) => {
-          const div = document.createElement("div");
-          div.classList.add("question-box");
-
-          let html = `
-      <div class="question">
-        ${index + 1}. ${q.question}
-      </div>
-      <div class="options">
-    `;
-
-          if (q.image) {
-            html += `
-        <img src="${q.image}" style="width:100%; max-width:300px; margin-bottom:15px; border-radius:10px; border:1px solid #ccc;">
-      `;
-          }
-
-          q.options.forEach((option) => {
-            html += `
-        <label>
-          <input type="radio" name="q${index}" value="${option}">
-          ${option}
-        </label>
-      `;
-          });
-
-          html += `</div>`;
-
-          div.innerHTML = html;
-
-          container.appendChild(div);
+        let allQuestions = [];
+        selectedTopics.forEach((item) => {
+          const [subject, topic] = item.split("|");
+          allQuestions = allQuestions.concat(
+            (questionBank[subject] && questionBank[subject][topic]) || [],
+          );
         });
 
-        document.getElementById("submitBtn").style.display = "block";
+        if (allQuestions.length === 0) {
+          alert("No questions are available for the selected topics yet.");
+          return;
+        }
+
+        allQuestions.sort(() => Math.random() - 0.5);
+        examQuestions = allQuestions.slice(
+          0,
+          Math.min(15, allQuestions.length),
+        );
+
+        renderQuestions();
+
+        topicSection.classList.add("hidden");
+        examSection.classList.remove("hidden");
+        examSummary.textContent = `${examQuestions.length} questions selected`;
+        startTimer();
+      }
+
+      function renderQuestions() {
+        questionContainer.innerHTML = "";
+        examQuestions.forEach((q, index) => {
+          let html = `<div class="question-card"><h3>${index + 1}. ${q.question}</h3>`;
+          q.options.forEach((option, i) => {
+            html += `<div class="option"><input type="radio" name="q${index}" value="${i}" id="q${index}_${i}"><label for="q${index}_${i}">${option}</label></div>`;
+          });
+          html += "</div>";
+          questionContainer.innerHTML += html;
+        });
+      }
+
+      function startTimer() {
+        clearTimer();
+        timeLeft = 15 * 60;
+        timer.classList.remove("hidden");
+        timer.textContent = "15:00";
+        timerHandle = setInterval(() => {
+          timeLeft -= 1;
+          const min = Math.floor(timeLeft / 60);
+          const sec = timeLeft % 60;
+          timer.textContent = `${min}:${sec < 10 ? "0" : ""}${sec}`;
+          if (timeLeft <= 0) {
+            clearTimer();
+            submitExam();
+          }
+        }, 1000);
       }
 
       function submitExam() {
-        let score = 0;
+        clearTimer();
 
-        currentQuestions.forEach((q, index) => {
+        let correctCount = 0;
+        examQuestions.forEach((q, index) => {
           const selected = document.querySelector(
             `input[name="q${index}"]:checked`,
           );
-
-          if (selected && selected.value === q.answer) {
-            score++;
-          }
+          if (selected && Number(selected.value) === q.answer)
+            correctCount += 1;
         });
 
-        document.getElementById("result").innerHTML = `
-    Your Score: ${score} / ${currentQuestions.length}
-  `;
+        const wrongCount = examQuestions.length - correctCount;
+        const percent = Math.round((correctCount / examQuestions.length) * 100);
+
+        examSection.classList.add("hidden");
+        resultSection.classList.remove("hidden");
+
+        score.textContent = `${correctCount}/${examQuestions.length} (${percent}%)`;
+        correct.textContent = `${correctCount}`;
+        wrong.textContent = `${wrongCount}`;
+        summaryText.textContent = `${selectedSubjects.map((s) => subjectLabels[s] || s).join(", ")} • ${selectedTopics.length} topics selected`;
+
+        score.className = "score-badge";
+        if (correctCount < 8) {
+          score.classList.add("warn-badge");
+        }
+      }
+
+      function resetExam() {
+        clearTimer();
+        resultSection.classList.add("hidden");
+        subjectSection.classList.remove("hidden");
+        topicContainer.innerHTML = "";
+        questionContainer.innerHTML = "";
+        selectedSubjects = [];
+        selectedTopics = [];
+        examQuestions = [];
+        document
+          .querySelectorAll("#subjectSection input")
+          .forEach((cb) => (cb.checked = false));
       }
     </script>
   </body>
